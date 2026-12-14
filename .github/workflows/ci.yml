@@ -65,6 +65,7 @@ jobs:
             container: ubuntu:26.04
             os: ubuntu-latest
             install: g++-16
+
           - toolset: clang
             compiler: clang++-6.0
             cxxstd: "03,11,14,17"
@@ -167,9 +168,7 @@ jobs:
             container: ubuntu:26.04
             os: ubuntu-latest
             install: clang-22
-          - toolset: clang
-            cxxstd: "03,11,14,17,20,2b"
-            os: macos-14
+
           - toolset: clang
             cxxstd: "03,11,14,17,20,23,2c"
             os: macos-15
@@ -189,9 +188,9 @@ jobs:
         if: matrix.container
         run: |
           apt-get update
-          apt-get -y install sudo python3 git g++ curl xz-utils
+          apt-get -y install sudo python3 git g++
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -238,6 +237,10 @@ jobs:
             cxxstd: "14,17,20,latest"
             addrmd: 32,64
             os: windows-2022
+          - toolset: msvc-14.5
+            cxxstd: "14,17,20,latest"
+            addrmd: 32,64
+            os: windows-2025
           - toolset: clang-win
             cxxstd: "14,17,latest"
             addrmd: 32,64
@@ -245,12 +248,12 @@ jobs:
           - toolset: gcc
             cxxstd: "03,11,14,17,2a"
             addrmd: 64
-            os: windows-2022
+            os: windows-2025
 
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -291,7 +294,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -336,7 +339,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -391,7 +394,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -443,7 +446,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -491,7 +494,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -557,7 +560,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
