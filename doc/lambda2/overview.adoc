@@ -30,6 +30,29 @@ For example, `std::bind( f, _1 ) == std::bind( g, _1 )` and
 
 ## Usage Examples
 
+### Capturing by Reference
+
+Ordinary bound operands are stored by value, as with `std::bind`. Use
+`std::ref` (or `std::cref` for a const reference) to refer to an existing
+object instead. The object must outlive uses of the bound reference.
+
+```
+#include <boost/lambda2.hpp>
+#include <functional>
+#include <cassert>
+
+int main()
+{
+    using namespace boost::lambda2;
+    int offset = 2;
+    auto by_value = _1 + offset;
+    auto by_reference = _1 + std::ref(offset);
+    offset = 10;
+    assert(by_value(1) == 3);
+    assert(by_reference(1) == 11);
+}
+```
+
 ### Counting the Even Numbers
 
 ```
